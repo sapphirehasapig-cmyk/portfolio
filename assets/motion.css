@@ -44,3 +44,72 @@
 .zt-focus .zl-bar.zt-on{scale:1 2}
 @media (max-width:991px){.zt-hint{display:none}}
 @media print{.mv-rise{opacity:1;translate:none;transition:none}.mv-draw{scale:none;transition:none}.zt-wait :is(.zl-axis,.zl-bar,.zl-lead,.zl-hit,.zl-tick,.zl-year,.zl-pill,.zl-nowpill,.zl-cap){opacity:1;scale:none;transition:none}}
+
+/* ==================== Second round: three places on the homepage ==================== */
+
+/* 1. Project cards: the cover moves a little closer under the mouse. The text side stays grey, so the cover is the focus.
+      On the small exam card the red pen crosses out the mistake, then gives the mark. */
+.ty-body .div-block-39{overflow:hidden}
+.ty-body .image-8{transition:scale .7s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){.ty-body .container-2:has(.card-link-overlay:hover) .image-8{scale:1.05}}
+.mv-pen .es-paper s{text-decoration-color:transparent;background:linear-gradient(#d7372a,#d7372a) 0 55%/0 2px no-repeat}
+.mv-pen .es-score{opacity:0;scale:1.8}
+.mv-pen.on .es-paper s{background-size:100% 2px;text-decoration-color:#d7372a;transition:background-size .9s cubic-bezier(.5,0,.3,1) .35s,text-decoration-color .3s ease 1.25s}
+.mv-pen.on .es-score{opacity:1;scale:1;transition:opacity .15s ease 1.35s,scale .4s cubic-bezier(.34,1.5,.64,1) 1.35s}
+
+/* 2. About: "I design it." is framed like a layer in a design tool, then "Then I build it." is typed like code. Plays once. */
+.mv-say{position:relative;display:inline-block;-webkit-text-stroke:2px transparent;paint-order:stroke fill}
+.mv-say.wait{color:#fcfcfa;-webkit-text-stroke-color:#b5b2bf}
+.mv-go .mv-say{animation:mv-fill .4s ease 1.05s both}
+@keyframes mv-fill{from{color:#fcfcfa;-webkit-text-stroke-color:#b5b2bf}}
+.mv-frame{position:absolute;inset:-5px -12px;border:2px solid #6d28d9;transform-origin:0 0;opacity:0;pointer-events:none}
+.mv-frame i{position:absolute;width:9px;height:9px;background:#fff;border:2px solid #6d28d9}
+.mv-frame i:nth-child(1){left:-6px;top:-6px}.mv-frame i:nth-child(2){right:-6px;top:-6px}.mv-frame i:nth-child(3){left:-6px;bottom:-6px}.mv-frame i:nth-child(4){right:-6px;bottom:-6px}
+.mv-hand{position:absolute;left:-12px;top:-5px;opacity:0;pointer-events:none;-webkit-text-stroke:0}
+.mv-hand svg{display:block;width:20px;height:22px}
+.mv-hand b{position:absolute;left:16px;top:17px;padding:4px 9px 5px;border-radius:3px 10px 10px 10px;background:#6d28d9;color:#fff;font:600 13px/1.2 Inter,Arial,sans-serif;letter-spacing:0;white-space:nowrap}
+.mv-go .mv-frame{animation:mv-size .75s cubic-bezier(.45,0,.15,1) .3s both,mv-out .3s ease 2.1s forwards}
+.mv-go .mv-frame i{animation:mv-pop .25s cubic-bezier(.34,1.56,.64,1) 1.02s both}
+.mv-go .mv-hand{animation:mv-in2 .25s ease both,mv-drag .75s cubic-bezier(.45,0,.15,1) .3s both,mv-out .25s ease 1.55s forwards}
+@keyframes mv-size{from{scale:0;opacity:1}to{scale:1;opacity:1}}
+@keyframes mv-pop{from{scale:0}}
+@keyframes mv-in2{from{opacity:0}to{opacity:1}}
+@keyframes mv-drag{to{left:calc(100% + 12px);top:calc(100% + 5px)}}
+@keyframes mv-out{to{opacity:0}}
+.mv-key{position:relative;opacity:0}
+.mv-go .mv-key{animation:mv-in2 .01s linear calc(1.8s + var(--i)*65ms) both}
+.mv-key::after{content:"";position:absolute;left:calc(100% + 2px);top:.14em;width:3px;height:.95em;background:currentColor;opacity:0}
+.mv-go .mv-key::after{animation:mv-caret 110ms step-end calc(1.8s + var(--i)*65ms)}
+.mv-go .mv-key:last-child::after{animation:mv-caret .8s step-end calc(1.8s + var(--i)*65ms) 3}
+@keyframes mv-caret{0%{opacity:1}60%,to{opacity:0}}
+
+/* 3. The end of the page: she comes up behind the Email card and waves, and the smile in the heading turns upright.
+      The contact cards fill with colour under the mouse. */
+#contact1.mv-end{padding:108px 20px 30px}
+.mv-bye{position:absolute;right:40px;bottom:calc(100% - 9px);width:124px;aspect-ratio:420/328;overflow:hidden;pointer-events:none}
+.mv-bye span{position:absolute;inset:0;translate:0 104%;transition:translate .7s cubic-bezier(.34,1.3,.64,1)}
+.mv-bye.up span{translate:0 0}
+.mv-bye img{position:absolute;inset:0;width:100%;height:100%}
+.mv-bye img+img{opacity:0}
+.mv-bye.hi img{animation:mv-down 1.7s step-end}
+.mv-bye.hi img+img{animation:mv-hand-up 1.7s step-end}
+@keyframes mv-hand-up{0%{opacity:1}24%{opacity:0}35%{opacity:1}59%{opacity:0}70%{opacity:1}}
+@keyframes mv-down{0%{opacity:0}24%{opacity:1}35%{opacity:0}59%{opacity:1}70%{opacity:0}}
+.mv-smile{display:inline-block;transition:rotate .5s cubic-bezier(.34,1.5,.64,1),translate .4s ease}
+.mv-end.hi .mv-smile{rotate:90deg;translate:.26em -.02em}
+#contact1 .link-block{position:relative;background-image:linear-gradient(#6d28d9,#6d28d9);background-repeat:no-repeat;background-size:0 100%;border-color:var(--line,#a7a7a7);transition:background-size .4s cubic-bezier(.22,1,.36,1),border-color .2s ease}
+#contact1 .link-block.mv-in{transition:opacity .7s ease,translate .8s cubic-bezier(.22,1,.36,1)}
+#contact1 .link-block :is(.heading-13,.heading-14,.card-arrow,.card-arrow strong){transition:color .2s ease,transform .3s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){
+#contact1 .link-block:hover{background-color:#fff;background-size:100% 100%;border-color:#6d28d9;opacity:1;transform:none}
+#contact1 .link-block:hover :is(.heading-13,.heading-14,.card-arrow,.card-arrow strong){color:#fff!important}
+#contact1 .link-block:hover .card-arrow{transform:translateX(6px)!important}
+}
+@media (max-width:479px){#contact1.mv-end{padding:12px 24px 24px}#contact1.mv-end .link-block:first-child{margin-top:72px}.mv-bye{right:22px;width:112px;bottom:calc(100% - 8px)}}
+/* Animation switched off on the computer or phone: show the end state, move nothing. */
+@media (prefers-reduced-motion:reduce){
+.mv-bye.hi img{animation:none}
+.ty-body .image-8,.mv-bye span,.mv-smile,#contact1 .link-block,#contact1 .link-block *{transition:none}
+.ty-body .container-2:has(.card-link-overlay:hover) .image-8{scale:none}
+}
+@media print{.mv-say.wait{color:inherit;-webkit-text-stroke:0}.mv-key,.mv-pen .es-score{opacity:1}}
