@@ -1,40 +1,65 @@
-/* About, computers only (992px and up): the portrait becomes a name badge on a lanyard.
-   It drops in once, swings a little and hangs still, all within two seconds. It does not react to the mouse.
-   Phones and tablets keep the portrait exactly as it was. */
-.lb{display:none}
+/* About: the portrait becomes a name badge on a lanyard.
+   It drops in once, swings a little and hangs still, all within two seconds. It does not react to the mouse or to a finger.
+   Without JavaScript the portrait stays as it was. */
+
+/* phones and tablets: the badge hangs in the middle above the words, in exactly the space the portrait had, so the page is as long as before.
+   The box starts higher, so the About icon in the menu stops where the whole strap is in view. */
+#about1.lb-on{margin-top:-110px;padding-top:110px}
+#about1.lb-on .div-block-23{position:relative;height:253px}
+#about1.lb-on .div-block-23>:not(.lb){display:none}
+
+/* the badge. --line is the distance up to the thin line it hangs from; badge.js measures it. --end is where the strap ends. */
+.lb{--w:200px;--h:272px;--photo:194px;--end:calc(var(--line) - 35px);--fall:-380px;
+  position:absolute;left:calc(50% - var(--w)/2);top:calc(var(--line)*-1);width:var(--w);font-family:Inter,Arial,sans-serif;-webkit-user-select:none;user-select:none}
+.lb-rail{position:absolute;z-index:1;left:calc(50% - 19px);top:-2px;width:38px;height:6px;border-radius:4px;background:linear-gradient(#3b3b42,#141417);box-shadow:0 1px 2px rgba(20,16,40,.25)}
+.lb-cut{clip-path:inset(0 -200px -200px)}                       /* it comes out from behind the line */
+.lb-swing{position:relative;height:calc(var(--end) + 20px + var(--h));transform-origin:50% 0}
+.lb-strap{position:absolute;left:calc(50% - 9.5px);top:-24px;width:19px;height:calc(var(--end) + 24px)}
+.lb-strap g g+g{display:none}                                   /* a short strap has room for one smile */
+.lb-tilt{position:absolute;left:0;top:var(--end);width:100%;transform-origin:50% 0}
+.lb-clip{position:absolute;z-index:1;left:calc(50% - 17.5px);top:-5px;width:35px;height:46px}
+.lb-card,.lb-shade{position:absolute;left:0;top:16px;width:100%;height:var(--h);border-radius:18px}
+.lb-card{overflow:hidden;background:#fff}
+.lb-shade{box-shadow:0 0 0 1px rgba(26,20,50,.07),0 1px 3px rgba(35,25,80,.10),0 10px 16px -8px rgba(45,30,105,.18),0 24px 30px -22px rgba(45,30,105,.38)}
+.lb-photo{display:block;width:100%;height:var(--photo);object-fit:cover;object-position:50% 58%;border-radius:0 0 67px 0}
+.lb-slot{position:absolute;left:calc(50% - 18.5px);top:12px;width:37px;height:9px;border-radius:5px;background:#f3f2f4;box-shadow:inset 0 2px 3px rgba(15,10,35,.55),0 0 0 1px rgba(255,255,255,.35)}
+.lb-name{display:block;margin:14px 16px 0;font-size:19px;font-weight:700;line-height:1.15;letter-spacing:-.035em;color:#1a1a18;white-space:nowrap}
+.lb-card .div-block-19{justify-content:flex-start;gap:7px;margin:6px 16px 0}
+.lb-card .div-block-20{width:9px;height:9px}
+
+/* big phones and tablets: a little more room above, so a longer strap */
+@media (min-width:480px){
+#about1.lb-on{margin-top:-210px;padding-top:210px}
+.lb{--end:calc(var(--line) - 59px)}
+.lb-strap g g+g{display:block}
+}
+
+/* computers: the badge hangs where the portrait was, the words are on its right. The section label sits above the words, so the strap does not cross it. */
 @media (min-width:992px){
-/* layout: badge on the left, words on the right. The box starts higher, so the About icon in the menu stops where the whole strap is in view. */
 #about1.lb-on{justify-content:flex-start;gap:64px;margin-top:-180px;padding-top:180px}
 #about1.lb-on::before,#about1.lb-on::after{display:none}
-#about1.lb-on .div-block-23{position:relative;flex:none;width:256px}
-#about1.lb-on .div-block-23>:not(.lb){display:none}
+#about1.lb-on .div-block-23{flex:none;width:256px;height:auto}
 #about1.lb-on .container-5{flex:1 1 0;min-width:0;max-width:880px;margin:0}
 #about1.lb-on .paragraph-4{text-wrap:pretty}
-.lb-label{padding-left:320px}                                   /* the section label sits above the words, so the strap does not cross it */
-
-/* the badge. --line is the distance up to the thin line it hangs from; badge.js measures it. */
-.lb{display:block;position:absolute;left:0;top:calc(var(--line)*-1);width:256px;font-family:Inter,Arial,sans-serif;-webkit-user-select:none;user-select:none}     /* dragging over it selects nothing */
-.lb-rail{position:absolute;z-index:1;left:105px;top:-3px;width:46px;height:7px;border-radius:4px;background:linear-gradient(#3b3b42,#141417);box-shadow:0 1px 2px rgba(20,16,40,.25)}
-.lb-cut{clip-path:inset(0 -200px -200px)}                       /* it comes out from behind the line */
-.lb-swing{position:relative;height:calc(var(--line) + 383px);transform-origin:50% 0}
-.lb-strap{position:absolute;left:116px;top:-24px;width:23px;height:calc(var(--line) + 15px)}
-.lb-tilt{position:absolute;left:0;top:calc(var(--line) - 9px);width:256px;transform-origin:50% 0}
-.lb-clip{position:absolute;z-index:1;left:106px;top:-6px;width:44px;height:58px}
-.lb-card{position:absolute;left:0;top:20px;width:256px;height:372px;border-radius:22px;overflow:hidden;background:#fff}
-.lb-shade{position:absolute;left:0;top:20px;width:256px;height:372px;border-radius:22px;box-shadow:0 0 0 1px rgba(26,20,50,.07),0 1px 3px rgba(35,25,80,.10),0 12px 20px -10px rgba(45,30,105,.18),0 34px 44px -28px rgba(45,30,105,.38)}
-.lb-photo{display:block;width:100%;height:266px;object-fit:cover;object-position:50% 58%;border-radius:0 0 86px 0}
-.lb-slot{position:absolute;left:105px;top:15px;width:46px;height:11px;border-radius:6px;background:#f3f2f4;box-shadow:inset 0 2px 3px rgba(15,10,35,.55),0 0 0 1px rgba(255,255,255,.35)}
-.lb-name{display:block;margin:19px 20px 0;font-size:22px;font-weight:700;line-height:1.15;letter-spacing:-.035em;color:#1a1a18;white-space:nowrap}
-.lb-card .div-block-19{justify-content:flex-start;gap:7px;margin:9px 20px 0}
-.lb-card .div-block-20{width:9px;height:9px}
+.lb-label{padding-left:320px}
+.lb{--w:256px;--h:372px;--photo:266px;--end:calc(var(--line) - 9px);--fall:-530px}
+.lb-rail{left:105px;top:-3px;width:46px;height:7px}
+.lb-strap{left:116px;width:23px}
+.lb-clip{left:106px;top:-6px;width:44px;height:58px}
+.lb-card,.lb-shade{top:20px;border-radius:22px}
+.lb-shade{box-shadow:0 0 0 1px rgba(26,20,50,.07),0 1px 3px rgba(35,25,80,.10),0 12px 20px -10px rgba(45,30,105,.18),0 34px 44px -28px rgba(45,30,105,.38)}
+.lb-photo{border-radius:0 0 86px 0}
+.lb-slot{left:105px;top:15px;width:46px;height:11px;border-radius:6px}
+.lb-name{margin:19px 20px 0;font-size:22px}
+.lb-card .div-block-19{margin:9px 20px 0}
+}
 
 /* the one movement: fall, two small swings, still */
 .lb-wait{opacity:0}
 .lb-go .lb-fall{animation:lb-fall 1.9s both}
 .lb-go .lb-swing{animation:lb-swing 1.9s both}
 .lb-go .lb-tilt{animation:lb-tilt 1.9s both}
-@keyframes lb-fall{0%{transform:translateY(-530px);animation-timing-function:cubic-bezier(.45,.1,.8,.6)}25%{transform:translateY(9px);animation-timing-function:ease-out}34%{transform:translateY(-4px);animation-timing-function:ease-in-out}43%,100%{transform:none}}
+@keyframes lb-fall{0%{transform:translateY(var(--fall));animation-timing-function:cubic-bezier(.45,.1,.8,.6)}25%{transform:translateY(9px);animation-timing-function:ease-out}34%{transform:translateY(-4px);animation-timing-function:ease-in-out}43%,100%{transform:none}}
 @keyframes lb-swing{0%,25%{transform:rotate(-2deg);animation-timing-function:cubic-bezier(.37,0,.63,1)}42%{transform:rotate(3.6deg);animation-timing-function:cubic-bezier(.37,0,.63,1)}63%{transform:rotate(-1.8deg);animation-timing-function:cubic-bezier(.37,0,.63,1)}83%{transform:rotate(.7deg);animation-timing-function:cubic-bezier(.37,0,.63,1)}100%{transform:none}}
 @keyframes lb-tilt{0%,25%{transform:rotate(3deg);animation-timing-function:cubic-bezier(.37,0,.63,1)}47%{transform:rotate(-3.4deg);animation-timing-function:cubic-bezier(.37,0,.63,1)}68%{transform:rotate(1.7deg);animation-timing-function:cubic-bezier(.37,0,.63,1)}87%{transform:rotate(-.6deg);animation-timing-function:cubic-bezier(.37,0,.63,1)}100%{transform:none}}
-}
 @media print{.lb-wait{opacity:1}}

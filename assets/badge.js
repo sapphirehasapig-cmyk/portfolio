@@ -1,6 +1,6 @@
-/* About, computers only: the portrait becomes a name badge on a lanyard (badge.css draws it and moves it).
+/* About: the portrait becomes a name badge on a lanyard (badge.css draws it and moves it).
    This file builds the badge from the photo and the "Open to opportunities" line that are already there, and starts the drop once.
-   The portrait itself stays in the page, so phones, tablets and visitors without JavaScript see it as before. */
+   The portrait itself stays in the page, so visitors without JavaScript see it as before. */
 (function(){
   var d=document,about=d.getElementById('about1'),col=about&&about.querySelector('.div-block-23'),photo=col&&col.querySelector('.image-6'),status=col&&col.querySelector('.div-block-19');
   if(!photo||!status)return;
@@ -28,7 +28,7 @@
 
   /* drop in once, when About comes into view */
   function look(){
-    if(!lb.offsetWidth||lb.getBoundingClientRect().top>innerHeight*.62)return;
+    if(lb.getBoundingClientRect().top>innerHeight*.62)return;
     removeEventListener('scroll',look);removeEventListener('resize',look);
     lb.classList.remove('lb-wait');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)lb.classList.add('lb-go');
   }

@@ -15,7 +15,7 @@
     /* on phones the timeline is a list */
     '.zl-row'
   ].join(',');
-  function below(e){var r=e.getBoundingClientRect();return r.top>innerHeight*.92&&r.left<innerWidth&&!(innerWidth>991&&e.closest('.lb-label'));}
+  function below(e){var r=e.getBoundingClientRect();return r.top>innerHeight*.92&&r.left<innerWidth&&!e.closest('.lb-label');}
   if(!still){
     var io=new IntersectionObserver(function(es){
       var n=0;
@@ -84,20 +84,7 @@
     seen(q('.es-thumb',exam),1,28,function(){exam.classList.add('on');setTimeout(function(){exam.classList.remove('mv-pen','on');},2400);});
   }
 
-  /* 2. About: design it, then build it. */
-  var one=q('#about1 .heading._1'),two=q('#about1 .heading._2');
-  if(one&&two&&!still&&innerWidth<992&&one.getBoundingClientRect().top>innerHeight*.8){
-    var a=one.textContent.trim(),b=two.textContent.trim();
-    one.setAttribute('aria-label',a);two.setAttribute('aria-label',b);
-    one.innerHTML='<span class="mv-say wait" aria-hidden="true">'+a+'<span class="mv-frame"><i></i><i></i><i></i><i></i></span><span class="mv-hand"><svg viewBox="0 0 20 22"><path d="M2 1.5 18 11l-7 1.6L7.4 19.5z" fill="#6d28d9" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg><b>Ashly</b></span></span>';
-    two.innerHTML='<span aria-hidden="true">'+b.split('').map(function(c,i){return '<span class="mv-key" style="--i:'+i+'">'+c+'</span>';}).join('')+'</span>';
-    seen(two,1,22,function(){
-      q('.mv-say',one).classList.remove('wait');one.classList.add('mv-go');two.classList.add('mv-go');
-      setTimeout(function(){one.textContent=a;two.textContent=b;one.classList.remove('mv-go');two.classList.remove('mv-go');},1800+b.length*65+2400);
-    });
-  }
-
-  /* 3. The end of the page: she waves goodbye. Same two pictures as on the first screen. */
+  /* 2. The end of the page: she waves goodbye. Same two pictures as on the first screen. */
   var end=q('#contact1'),mail=end&&q('.link-block',end),title=end&&q('.heading-11',end);
   if(mail){
     end.classList.add('mv-end');
