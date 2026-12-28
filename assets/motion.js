@@ -15,7 +15,7 @@
     /* on phones the timeline is a list */
     '.zl-row'
   ].join(',');
-  function below(e){var r=e.getBoundingClientRect();return r.top>innerHeight*.92&&r.left<innerWidth;}
+  function below(e){var r=e.getBoundingClientRect();return r.top>innerHeight*.92&&r.left<innerWidth&&!(innerWidth>991&&e.closest('.lb-label'));}
   if(!still){
     var io=new IntersectionObserver(function(es){
       var n=0;
@@ -86,7 +86,7 @@
 
   /* 2. About: design it, then build it. */
   var one=q('#about1 .heading._1'),two=q('#about1 .heading._2');
-  if(one&&two&&!still&&one.getBoundingClientRect().top>innerHeight*.8){
+  if(one&&two&&!still&&innerWidth<992&&one.getBoundingClientRect().top>innerHeight*.8){
     var a=one.textContent.trim(),b=two.textContent.trim();
     one.setAttribute('aria-label',a);two.setAttribute('aria-label',b);
     one.innerHTML='<span class="mv-say wait" aria-hidden="true">'+a+'<span class="mv-frame"><i></i><i></i><i></i><i></i></span><span class="mv-hand"><svg viewBox="0 0 20 22"><path d="M2 1.5 18 11l-7 1.6L7.4 19.5z" fill="#6d28d9" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg><b>Ashly</b></span></span>';
