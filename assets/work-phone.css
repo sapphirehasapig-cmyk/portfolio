@@ -43,7 +43,7 @@
 .w-richtext .wp-lead{margin:20px 0 6px;font-weight:600;color:#1a1a18}            /* a line that opens a list */
 .w-richtext strong{font-weight:inherit}
 .w-richtext ul,.w-richtext ol{margin:0 0 16px}
-.w-richtext li{margin:0 0 6px 20px;padding-left:4px}
+.w-richtext li{margin:0 0 6px 23px;padding-left:1px}   /* 23px: Safari cuts the numbers off at 20px */
 .w-richtext li>ul{margin:4px 0 0}
 .w-richtext blockquote{margin:18px 0 22px;padding:22px 20px;border-radius:14px;font-size:20px;line-height:29px}
 
@@ -79,7 +79,7 @@
 .wp-site+.wp-site{border-radius:0 0 22px 22px}
 .wp-app{display:grid;gap:12px;margin:26px 0 0}
 .wp-win{position:relative;display:block;overflow:hidden;aspect-ratio:var(--w)/var(--h)}
-.wp-win img{position:absolute;height:auto;max-width:none;width:calc(var(--n)/var(--w)*100%);left:calc(var(--x)/var(--w)*-100%);top:calc(var(--y)/var(--h)*-100%)}
+.wp-win img{position:absolute;height:auto;aspect-ratio:1920/4788;max-width:none;width:calc(var(--n)/var(--w)*100%);left:calc(var(--x)/var(--w)*-100%);top:calc(var(--y)/var(--h)*-100%)}
 
 /* keep the place of every picture while it loads, so the text does not jump */
 .image-4{aspect-ratio:auto 16/9}.work-image{aspect-ratio:8/5}[src*="a3aecdfb_"]{aspect-ratio:auto 1744/1091}[src*="4c72a281_"]{aspect-ratio:auto 2527/1389}
